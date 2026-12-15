@@ -32,7 +32,7 @@ export function Footer() {
               <a href="mailto:steedk11@gmail.com" className="font-semibold text-kste-navy underline">
                 steedk11@gmail.com
               </a>{' '}
-              • Tel: +1 (212) 555-0194
+              • Tel: +1 (917) 275-4309
             </p>
           </div>
 

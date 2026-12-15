@@ -25,7 +25,7 @@ export function PolicyShell({ eyebrow, title, lastUpdated, children }: PolicyShe
         </div>
 
         <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-kste-border pt-6 text-xs text-kste-secondary">
-          <span>Questions? Email steedk11@gmail.com or call +1 (212) 555-0194</span>
+          <span>Questions? Email steedk11@gmail.com or call +1 (917) 275-4309</span>
           <div className="flex flex-wrap gap-4 font-semibold text-kste-navy">
             <Link href="/contact" className="hover:underline">
               Contact Us
