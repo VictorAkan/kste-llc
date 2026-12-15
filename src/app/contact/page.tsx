@@ -70,7 +70,7 @@ export default function ContactPage() {
               <Phone size={18} className="mt-0.5 shrink-0 text-kste-navy" />
               <div>
                 <p className="text-xs font-bold uppercase text-kste-secondary">Phone</p>
-                <p className="text-sm font-medium text-kste-text">+1 (212) 555-0194</p>
+                <p className="text-sm font-medium text-kste-text">+1 (917) 275-4309</p>
               </div>
             </div>
 

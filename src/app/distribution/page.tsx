@@ -67,7 +67,7 @@ export default function DistributionPolicyPage() {
             </a>
           </li>
           <li>
-            <strong>Phone:</strong> +1 (212) 555-0194
+            <strong>Phone:</strong> +1 (917) 275-4309
           </li>
         </ul>
       </section>

@@ -14,7 +14,7 @@ const DEFAULT_ADDRESS: ShippingAddress = {
   state: 'NY',
   postalCode: '10013',
   country: 'United States',
-  phone: '+1 (212) 555-0194',
+  phone: '+1 (917) 275-4309',
   isDefault: true,
 };
 
