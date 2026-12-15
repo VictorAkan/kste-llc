@@ -42,6 +42,9 @@ export function PolicyShell({ eyebrow, title, lastUpdated, children }: PolicyShe
             <Link href="/shipping-policy" className="hover:underline">
               Shipping
             </Link>
+            <Link href="/distribution" className="hover:underline">
+              Distribution
+            </Link>
           </div>
         </div>
       </div>

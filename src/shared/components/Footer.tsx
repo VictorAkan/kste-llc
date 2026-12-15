@@ -152,6 +152,11 @@ export function Footer() {
                 Shipping & Delivery Policy
               </Link>
             </li>
+            <li>
+              <Link href="/distribution" className="hover:text-kste-text">
+                Sourcing & Distribution
+              </Link>
+            </li>
           </ul>
         </div>
       </div>
