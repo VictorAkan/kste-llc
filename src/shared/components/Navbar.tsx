@@ -16,6 +16,7 @@ const NAV_LINKS = [
   { href: '/shop', label: 'Shop' },
   { href: '/shop?category=sale', label: 'Sale' },
   { href: '/orders', label: 'Orders' },
+  { href: '/contact', label: 'Contact' },
 ];
 
 export function Navbar() {
@@ -34,7 +35,7 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-40 border-b border-kste-border-warm bg-kste-bg/90 backdrop-blur-md">
       <div className="bg-kste-navy px-4 py-1.5 text-center text-xs font-medium text-white/95">
-        kstellc.com • Free shipping on orders over $35 — Use code{' '}
+        kstellc.com • Complimentary shipping on orders over $150 USD — Use code{' '}
         <span className="font-bold tracking-wide text-white">KSTE10</span> for 10% off
       </div>
 

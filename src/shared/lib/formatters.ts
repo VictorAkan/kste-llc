@@ -1,5 +1,5 @@
-export const FREE_SHIPPING_THRESHOLD_CENTS = 3500;
-export const STANDARD_SHIPPING_CENTS = 700;
+export const FREE_SHIPPING_THRESHOLD_CENTS = 15000;
+export const STANDARD_SHIPPING_CENTS = 1200;
 export const TAX_RATE = 0.08;
 
 export function formatMoney(cents: number, options?: { stripZeroCents?: boolean }): string {
@@ -8,6 +8,14 @@ export function formatMoney(cents: number, options?: { stripZeroCents?: boolean 
     return `$${Math.round(dollars)}`;
   }
   return `$${dollars.toFixed(2)}`;
+}
+
+export function getDiscountPercent(
+  priceCents: number,
+  compareAtPriceCents: number | null
+): number | null {
+  if (!compareAtPriceCents || compareAtPriceCents <= priceCents) return null;
+  return Math.round(((compareAtPriceCents - priceCents) / compareAtPriceCents) * 100);
 }
 
 export interface OrderPricingBreakdown {
@@ -52,7 +60,7 @@ export function calculateOrderPricing(
 }
 
 export function formatCardNumberInput(value: string): string {
-  const digits = value.replace(/\D/g, '').slice(0, 16);
+  const digits = value.replace(/\D/g, '').slice(0, 19);
   return digits.replace(/(\d{4})(?=\d)/g, '$1 ');
 }
 
@@ -62,8 +70,20 @@ export function formatExpiryInput(value: string): string {
   return `${digits.slice(0, 2)} / ${digits.slice(2)}`;
 }
 
-export function detectCardBrand(cardNumber: string): 'Visa' | 'Mastercard' | 'Amex' | 'Card' {
+export type DetectedCardBrand =
+  | 'Visa'
+  | 'Mastercard'
+  | 'UnionPay'
+  | 'Discover'
+  | 'Diners'
+  | 'Amex'
+  | 'Card';
+
+export function detectCardBrand(cardNumber: string): DetectedCardBrand {
   const digits = cardNumber.replace(/\D/g, '');
+  if (digits.startsWith('62')) return 'UnionPay';
+  if (/^(6011|65|64[4-9])/.test(digits)) return 'Discover';
+  if (/^(30[0-5]|36|38|39)/.test(digits)) return 'Diners';
   if (digits.startsWith('4')) return 'Visa';
   if (/^(5[1-5]|2[2-7])/.test(digits)) return 'Mastercard';
   if (/^3[47]/.test(digits)) return 'Amex';

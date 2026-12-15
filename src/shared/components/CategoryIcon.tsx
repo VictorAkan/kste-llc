@@ -45,6 +45,32 @@ export function CategoryIcon({ iconName, color = '#2F2F33', size = 26 }: Categor
           <path d="M8.5 4L10 8.5L12 6.5L14 8.5L15.5 4" stroke={color} strokeWidth={1.3} />
         </svg>
       );
+    case 'dress':
+      return (
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="none">
+          <path
+            d="M9 3.5L12 6L15 3.5L17 7.5L15 10.5L18.5 20.5H5.5L9 10.5L7 7.5L9 3.5Z"
+            stroke={color}
+            strokeWidth={1.6}
+            strokeLinejoin="round"
+            fill="rgba(0,0,0,0.06)"
+          />
+          <path d="M9 10.5H15" stroke={color} strokeWidth={1.3} />
+        </svg>
+      );
+    case 'shoe':
+      return (
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="none">
+          <path
+            d="M4 16.5V11.5L7.5 7.5L10.5 10.5C12.8 11.8 15.5 12.5 18.8 13C19.8 13.2 20.5 14 20.5 15V17.5H4V16.5Z"
+            stroke={color}
+            strokeWidth={1.6}
+            strokeLinejoin="round"
+            fill="rgba(0,0,0,0.06)"
+          />
+          <path d="M4 17.5H20.5" stroke={color} strokeWidth={1.8} strokeLinecap="round" />
+        </svg>
+      );
     case 'bag':
       return (
         <svg width={size} height={size} viewBox="0 0 24 24" fill="none">

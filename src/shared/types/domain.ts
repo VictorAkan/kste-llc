@@ -7,7 +7,7 @@ export interface Category {
   id: string;
   slug: string;
   name: string;
-  iconName: 'shirt' | 'pants' | 'jacket' | 'bag' | 'tag';
+  iconName: 'shirt' | 'pants' | 'jacket' | 'bag' | 'tag' | 'dress' | 'shoe';
   sortOrder: number;
   isHighlight: boolean;
   accentColor: string | null;
@@ -16,9 +16,13 @@ export interface Category {
 export interface Product {
   id: string;
   slug: string;
+  brand?: string;
+  sku?: string;
   name: string;
   subtitle: string | null;
   description: string;
+  material?: string;
+  care?: string;
   priceCents: number;
   compareAtPriceCents: number | null;
   categoryId: string;
@@ -30,6 +34,7 @@ export interface Product {
   isPopular: boolean;
   isNewArrival: boolean;
   isOnSale: boolean;
+  inStock?: boolean;
   rating: number;
   reviewCount: number;
 }
@@ -46,7 +51,15 @@ export interface CartItem {
   quantity: number;
 }
 
-export type PaymentMethod = 'antom_card' | 'apple_pay' | 'google_pay';
+export type PaymentMethod =
+  | 'antom_card'
+  | 'jkopay'
+  | 'alipay_cn'
+  | 'ideal'
+  | 'eps'
+  | 'mb_way'
+  | 'apple_pay'
+  | 'google_pay';
 
 export type OrderStatus =
   | 'pending'

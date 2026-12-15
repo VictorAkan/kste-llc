@@ -1,4 +1,3 @@
-import { calculateOrderPricing } from '@/shared/lib/formatters';
 import { supabase } from '@/shared/lib/supabase';
 import type {
   CartItem,
@@ -12,10 +11,25 @@ export interface CheckoutPayload {
   paymentMethod: PaymentMethod;
   cardBrand?: string | null;
   cardLast4?: string | null;
+  cardDetails?: {
+    cardNo: string;
+    expiryMonth: string;
+    expiryYear: string;
+    cvv: string;
+    holderName?: string;
+  };
   promoCode?: string | null;
   guestEmail?: string | null;
   shippingAddress?: ShippingAddress | null;
   userId?: string | null;
+}
+
+export interface CheckoutResponse {
+  order: Order;
+  redirectUrl: string | null;
+  mode: 'antom_live' | 'antom_sandbox' | 'verification_preview';
+  paymentRequestId: string | null;
+  resultMessage?: string;
 }
 
 interface RawOrderItem {
@@ -95,67 +109,40 @@ export async function fetchUserOrders(userId: string | null | undefined): Promis
   return (data as RawOrder[]).map(mapOrder);
 }
 
-export async function createCheckoutOrder(payload: CheckoutPayload): Promise<Order> {
-  const subtotalCents = payload.items.reduce(
-    (sum, item) => sum + item.unitPriceCents * item.quantity,
-    0
-  );
-  const pricing = calculateOrderPricing(subtotalCents, payload.promoCode);
-  const generatedOrderNumber = String(Math.floor(10000 + Math.random() * 89999));
+export async function createCheckoutOrder(payload: CheckoutPayload): Promise<CheckoutResponse> {
+  const response = await fetch('/api/antom/checkout', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      items: payload.items,
+      paymentMethod: payload.paymentMethod,
+      cardBrand: payload.cardBrand ?? null,
+      cardLast4: payload.cardLast4 ?? null,
+      cardDetails: payload.cardDetails,
+      promoCode: payload.promoCode ?? null,
+      guestEmail: payload.guestEmail ?? null,
+      shippingAddress: payload.shippingAddress ?? null,
+    }),
+  });
 
-  if (supabase) {
-    const { data: fnData, error: fnError } = await supabase.functions.invoke('antom-checkout', {
-      body: {
-        items: payload.items.map((item) => ({
-          productId: item.productId,
-          colorName: item.colorName,
-          size: item.size,
-          quantity: item.quantity,
-        })),
-        paymentMethod: payload.paymentMethod,
-        cardBrand: payload.cardBrand ?? null,
-        cardLast4: payload.cardLast4 ?? null,
-        promoCode: payload.promoCode ?? null,
-        guestEmail: payload.guestEmail ?? null,
-        shippingAddress: payload.shippingAddress ?? null,
-      },
-    });
+  const data = (await response.json()) as {
+    order?: Order;
+    redirectUrl?: string | null;
+    mode?: CheckoutResponse['mode'];
+    paymentRequestId?: string | null;
+    resultMessage?: string;
+    error?: string;
+  };
 
-    if (!fnError && fnData?.order) {
-      return mapOrder({
-        ...(fnData.order as RawOrder),
-        order_items: fnData.items ?? [],
-      });
-    }
+  if (!response.ok || !data.order) {
+    throw new Error(data.error ?? 'Antom checkout could not be initiated.');
   }
 
   return {
-    id: `local-${Date.now()}`,
-    orderNumber: generatedOrderNumber,
-    status: 'paid',
-    paymentMethod: payload.paymentMethod,
-    paymentStatus: 'succeeded',
-    paymentReference: `ANTOM_WEB_${Date.now().toString(36).toUpperCase()}`,
-    cardBrand: payload.cardBrand ?? (payload.paymentMethod === 'antom_card' ? 'Visa' : null),
-    cardLast4: payload.cardLast4 ?? null,
-    subtotalCents: pricing.subtotalCents,
-    shippingCents: pricing.shippingCents,
-    taxCents: pricing.taxCents,
-    discountCents: pricing.discountCents,
-    totalCents: pricing.totalCents,
-    promoCode: payload.promoCode?.trim().toUpperCase() || null,
-    shippingAddress: payload.shippingAddress ?? null,
-    createdAt: new Date().toISOString(),
-    items: payload.items.map((item, idx) => ({
-      id: `local-item-${idx}-${Date.now()}`,
-      productId: item.productId,
-      productName: item.productName,
-      productImage: item.productImage,
-      colorName: item.colorName,
-      size: item.size,
-      unitPriceCents: item.unitPriceCents,
-      quantity: item.quantity,
-      lineTotalCents: item.unitPriceCents * item.quantity,
-    })),
+    order: data.order,
+    redirectUrl: data.redirectUrl ?? null,
+    mode: data.mode ?? 'verification_preview',
+    paymentRequestId: data.paymentRequestId ?? null,
+    resultMessage: data.resultMessage,
   };
 }

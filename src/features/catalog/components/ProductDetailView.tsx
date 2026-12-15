@@ -1,6 +1,16 @@
 'use client';
 
-import { ArrowLeft, Check, Heart, Minus, Plus, ShieldCheck, Star, Truck } from 'lucide-react';
+import {
+  ArrowLeft,
+  Check,
+  Heart,
+  Minus,
+  Plus,
+  RotateCcw,
+  ShieldCheck,
+  Star,
+  Truck,
+} from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
@@ -9,7 +19,18 @@ import { useAuthStore } from '@/features/auth/store/use-auth-store';
 import { useCartStore } from '@/features/cart/store/use-cart-store';
 import { useProductQuery } from '@/features/catalog/hooks/use-catalog-queries';
 import { useWishlistStore } from '@/features/wishlist/store/use-wishlist-store';
-import { formatMoney } from '@/shared/lib/formatters';
+import {
+  DinersBadge,
+  DiscoverBadge,
+  EpsBadge,
+  IdealWeroBadge,
+  JKOPayBadge,
+  MastercardBadge,
+  MbWayBadge,
+  UnionPayBadge,
+  VisaBadge,
+} from '@/shared/components/PaymentMarks';
+import { formatMoney, getDiscountPercent } from '@/shared/lib/formatters';
 
 export function ProductDetailView({ id }: { id: string }) {
   const { data: product, isLoading } = useProductQuery(id);
@@ -51,6 +72,7 @@ export function ProductDetailView({ id }: { id: string }) {
     selectedSize || (product.sizes.includes('M') ? 'M' : product.sizes[0]) || 'One Size';
   const gallery = product.galleryUrls.length ? product.galleryUrls : [product.imageUrl];
   const heroSrc = gallery[selectedImageIdx] ?? product.imageUrl;
+  const discountPct = getDiscountPercent(product.priceCents, product.compareAtPriceCents);
 
   const handleAddToCart = () => {
     addItem({
@@ -76,7 +98,7 @@ export function ProductDetailView({ id }: { id: string }) {
       <div className="grid gap-10 lg:grid-cols-2">
         {/* Gallery */}
         <div className="space-y-3">
-          <div className="relative aspect-[0.95] overflow-hidden rounded-3xl bg-white shadow-sm">
+          <div className="relative aspect-[0.9] overflow-hidden rounded-3xl bg-white shadow-sm">
             <Image
               src={heroSrc}
               alt={product.name}
@@ -85,9 +107,9 @@ export function ProductDetailView({ id }: { id: string }) {
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover"
             />
-            {product.isOnSale ? (
+            {product.isOnSale && discountPct ? (
               <span className="absolute left-4 top-4 rounded-lg bg-kste-sale px-3 py-1 text-xs font-bold tracking-wider text-white">
-                LIMITED OFFER
+                SAVE {discountPct}%
               </span>
             ) : null}
           </div>
@@ -114,7 +136,10 @@ export function ProductDetailView({ id }: { id: string }) {
           <div>
             <div className="flex items-start justify-between gap-4">
               <div>
-                <h1 className="text-2xl font-extrabold tracking-tight text-kste-text sm:text-3xl">
+                <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-kste-navy">
+                  {product.brand ?? 'KSTE STUDIO'} • {product.sku ?? 'IN STOCK'}
+                </p>
+                <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-kste-text sm:text-3xl">
                   {product.name}
                 </h1>
                 {product.subtitle ? (
@@ -136,15 +161,18 @@ export function ProductDetailView({ id }: { id: string }) {
               </button>
             </div>
 
-            <div className="mt-4 flex items-baseline gap-3">
+            <div className="mt-4 flex flex-wrap items-baseline gap-3">
               <span className="text-2xl font-extrabold text-kste-text">
-                {formatMoney(product.priceCents)}
+                {formatMoney(product.priceCents)} USD
               </span>
               {product.compareAtPriceCents ? (
                 <span className="text-base text-kste-muted-text line-through">
                   {formatMoney(product.compareAtPriceCents)}
                 </span>
               ) : null}
+              <span className="rounded-full bg-[#ECFDF5] px-2.5 py-0.5 text-xs font-bold text-kste-green">
+                In Stock
+              </span>
             </div>
 
             <div className="mt-3 flex items-center gap-1.5">
@@ -153,7 +181,7 @@ export function ProductDetailView({ id }: { id: string }) {
                 {product.rating.toFixed(1)}
               </span>
               <span className="text-sm text-kste-secondary">
-                ({product.reviewCount} reviews)
+                ({product.reviewCount} verified reviews)
               </span>
             </div>
 
@@ -224,16 +252,26 @@ export function ProductDetailView({ id }: { id: string }) {
               </div>
             </div>
 
-            {/* Description */}
-            <div className="mt-6 border-t border-kste-border pt-5">
-              <p className="text-sm font-bold text-kste-text">About this garment</p>
-              <p className="mt-2 text-sm leading-relaxed text-kste-secondary">
+            {/* Description & Composition */}
+            <div className="mt-6 space-y-3 border-t border-kste-border pt-5">
+              <p className="text-sm font-bold text-kste-text">Details & Craftsmanship</p>
+              <p className="text-sm leading-relaxed text-kste-secondary">
                 {product.description}
               </p>
+              {product.material ? (
+                <p className="text-xs text-kste-secondary">
+                  <strong className="text-kste-text">Material:</strong> {product.material}
+                </p>
+              ) : null}
+              {product.care ? (
+                <p className="text-xs text-kste-secondary">
+                  <strong className="text-kste-text">Care:</strong> {product.care}
+                </p>
+              ) : null}
             </div>
           </div>
 
-          <div className="mt-8 space-y-3">
+          <div className="mt-8 space-y-4">
             <button
               type="button"
               onClick={handleAddToCart}
@@ -248,19 +286,34 @@ export function ProductDetailView({ id }: { id: string }) {
                   <span>Added to Bag</span>
                 </>
               ) : (
-                <span>Add to Bag • {formatMoney(product.priceCents * quantity)}</span>
+                <span>Add to Bag • {formatMoney(product.priceCents * quantity)} USD</span>
               )}
             </button>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs text-kste-secondary">
+            <div className="grid gap-2 rounded-2xl bg-kste-bg p-3.5 text-xs text-kste-secondary sm:grid-cols-2">
               <span className="inline-flex items-center gap-1.5">
-                <Truck size={14} className="text-kste-green" />
-                Free shipping on orders $35+
+                <Truck size={14} className="shrink-0 text-kste-green" />
+                Free shipping on orders $150+
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <ShieldCheck size={14} className="text-kste-navy" />
-                Secure Antom Checkout
+                <RotateCcw size={14} className="shrink-0 text-kste-navy" />
+                30-day complimentary returns
               </span>
+              <span className="inline-flex items-center gap-1.5 sm:col-span-2">
+                <ShieldCheck size={14} className="shrink-0 text-kste-navy" />
+                Verified checkout via Antom Global Payments:
+              </span>
+              <div className="flex flex-wrap items-center gap-1.5 sm:col-span-2">
+                <UnionPayBadge />
+                <JKOPayBadge />
+                <VisaBadge />
+                <MastercardBadge />
+                <DiscoverBadge />
+                <DinersBadge />
+                <IdealWeroBadge />
+                <EpsBadge />
+                <MbWayBadge />
+              </div>
             </div>
           </div>
         </div>

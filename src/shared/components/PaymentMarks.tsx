@@ -1,6 +1,6 @@
 export function VisaBadge() {
   return (
-    <span className="inline-flex items-center rounded-[5px] border border-kste-border bg-kste-subtle px-1.5 py-[2px] text-[11px] font-black italic tracking-[0.4px] text-[#1A1F71]">
+    <span className="inline-flex h-6 items-center rounded-[5px] border border-kste-border bg-kste-subtle px-1.5 text-[10px] font-black italic tracking-[0.4px] text-[#1A1F71]">
       VISA
     </span>
   );
@@ -8,10 +8,80 @@ export function VisaBadge() {
 
 export function MastercardBadge() {
   return (
-    <svg width={30} height={20} viewBox="0 0 30 20" aria-label="Mastercard">
-      <circle cx={11} cy={10} r={8.5} fill="#EB001B" />
-      <circle cx={19} cy={10} r={8.5} fill="#F79E1B" fillOpacity={0.9} />
-    </svg>
+    <span className="inline-flex h-6 items-center rounded-[5px] border border-kste-border bg-white px-1.5">
+      <svg width={24} height={16} viewBox="0 0 30 20" aria-label="Mastercard">
+        <circle cx={11} cy={10} r={8.5} fill="#EB001B" />
+        <circle cx={19} cy={10} r={8.5} fill="#F79E1B" fillOpacity={0.9} />
+      </svg>
+    </span>
+  );
+}
+
+export function UnionPayBadge() {
+  return (
+    <span className="inline-flex h-6 items-center gap-0.5 rounded-[5px] border border-kste-border bg-white px-1.5 text-[10px] font-extrabold tracking-tight">
+      <span className="rounded-[2px] bg-[#E21836] px-1 py-[1px] text-[9px] text-white">Union</span>
+      <span className="rounded-[2px] bg-[#00447C] px-1 py-[1px] text-[9px] text-white">Pay</span>
+    </span>
+  );
+}
+
+export function DiscoverBadge() {
+  return (
+    <span className="inline-flex h-6 items-center rounded-[5px] border border-kste-border bg-white px-1.5 text-[9.5px] font-extrabold tracking-tight text-[#231F20]">
+      DISC<span className="text-[#FF6000]">O</span>VER
+    </span>
+  );
+}
+
+export function DinersBadge() {
+  return (
+    <span className="inline-flex h-6 items-center gap-1 rounded-[5px] border border-kste-border bg-white px-1.5 text-[9.5px] font-bold text-[#004A97]">
+      <span className="inline-block h-3 w-3 rounded-full border-2 border-[#004A97]" />
+      <span>DINERS</span>
+    </span>
+  );
+}
+
+export function JKOPayBadge() {
+  return (
+    <span className="inline-flex h-6 items-center gap-1 rounded-[5px] border border-[#FECACA] bg-[#DC2626] px-2 text-[10px] font-extrabold tracking-wide text-white">
+      <span>JKOPay</span>
+    </span>
+  );
+}
+
+export function AlipayBadge() {
+  return (
+    <span className="inline-flex h-6 items-center rounded-[5px] border border-[#BFDBFE] bg-[#1677FF] px-2 text-[10px] font-extrabold tracking-wide text-white">
+      Alipay
+    </span>
+  );
+}
+
+export function IdealWeroBadge() {
+  return (
+    <span className="inline-flex h-6 items-center gap-1 rounded-[5px] border border-[#FBCFE8] bg-[#CC0066] px-1.5 text-[9.5px] font-extrabold text-white">
+      <span>iDEAL</span>
+      <span className="opacity-75">|</span>
+      <span>Wero</span>
+    </span>
+  );
+}
+
+export function EpsBadge() {
+  return (
+    <span className="inline-flex h-6 items-center rounded-[5px] border border-[#E9D5FF] bg-[#7E22CE] px-2 text-[10px] font-extrabold tracking-wider text-white">
+      EPS
+    </span>
+  );
+}
+
+export function MbWayBadge() {
+  return (
+    <span className="inline-flex h-6 items-center rounded-[5px] border border-[#CBD5E1] bg-[#1E293B] px-1.5 text-[9.5px] font-extrabold tracking-wide text-white">
+      MB WAY
+    </span>
   );
 }
 

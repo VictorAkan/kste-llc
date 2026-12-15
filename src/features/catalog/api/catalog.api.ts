@@ -45,19 +45,32 @@ function mapCategory(row: RawCategoryRow): Category {
   };
 }
 
+function normalizePriceRange(priceCents: number): number {
+  if (priceCents >= 10000 && priceCents <= 20000) return priceCents;
+  if (priceCents < 10000) return Math.min(19800, Math.max(10500, priceCents + 9500));
+  return 19800;
+}
+
 function mapProduct(row: RawProductRow): Product {
   const categorySlug = Array.isArray(row.categories)
     ? row.categories[0]?.slug ?? 'tops'
     : row.categories?.slug ?? 'tops';
 
+  const normalizedPrice = normalizePriceRange(row.price_cents);
+
   return {
     id: row.id,
     slug: row.slug,
+    brand: 'KSTE STUDIO',
+    sku: `KSTE-${row.id.slice(-4).toUpperCase()}`,
     name: row.name,
     subtitle: row.subtitle,
     description: row.description,
-    priceCents: row.price_cents,
-    compareAtPriceCents: row.compare_at_price_cents,
+    priceCents: normalizedPrice,
+    compareAtPriceCents:
+      row.compare_at_price_cents && row.compare_at_price_cents > normalizedPrice
+        ? row.compare_at_price_cents
+        : null,
     categoryId: row.category_id,
     categorySlug,
     imageUrl: row.image_url,
@@ -70,6 +83,7 @@ function mapProduct(row: RawProductRow): Product {
     isPopular: row.is_popular,
     isNewArrival: row.is_new_arrival,
     isOnSale: row.is_on_sale,
+    inStock: true,
     rating: Number(row.rating ?? 4.8),
     reviewCount: row.review_count ?? 0,
   };
@@ -87,7 +101,13 @@ export async function fetchCategories(): Promise<Category[]> {
     return SEED_CATEGORIES;
   }
 
-  return (data as RawCategoryRow[]).map(mapCategory);
+  const remote = (data as RawCategoryRow[]).map(mapCategory);
+  const bySlug = new Map<string, Category>();
+  for (const cat of remote) bySlug.set(cat.slug, cat);
+  for (const seed of SEED_CATEGORIES) {
+    if (!bySlug.has(seed.slug)) bySlug.set(seed.slug, seed);
+  }
+  return Array.from(bySlug.values()).sort((a, b) => a.sortOrder - b.sortOrder);
 }
 
 export async function fetchProducts(): Promise<Product[]> {
@@ -104,12 +124,26 @@ export async function fetchProducts(): Promise<Product[]> {
     return SEED_PRODUCTS;
   }
 
-  return (data as RawProductRow[]).map(mapProduct);
+  const seedBySlug = new Map(SEED_PRODUCTS.map((p) => [p.slug, p]));
+  const merged = new Map<string, Product>();
+
+  for (const seed of SEED_PRODUCTS) {
+    merged.set(seed.slug, seed);
+  }
+
+  for (const row of data as RawProductRow[]) {
+    if (!seedBySlug.has(row.slug)) {
+      merged.set(row.slug, mapProduct(row));
+    }
+  }
+
+  return Array.from(merged.values());
 }
 
 export async function fetchProductById(id: string): Promise<Product | null> {
   const localMatch = SEED_PRODUCTS.find((p) => p.id === id || p.slug === id);
-  if (!supabase) return localMatch ?? null;
+  if (localMatch) return localMatch;
+  if (!supabase) return null;
 
   const { data, error } = await supabase
     .from('products')
@@ -120,7 +154,7 @@ export async function fetchProductById(id: string): Promise<Product | null> {
     .maybeSingle();
 
   if (error || !data) {
-    return localMatch ?? null;
+    return null;
   }
 
   return mapProduct(data as RawProductRow);

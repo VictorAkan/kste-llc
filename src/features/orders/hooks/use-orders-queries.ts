@@ -51,11 +51,13 @@ export function useCheckoutMutation() {
   return useMutation({
     mutationFn: (payload: Omit<CheckoutPayload, 'userId'>) =>
       createCheckoutOrder({ ...payload, userId }),
-    onSuccess: (order) => {
-      addLocalOrder(order);
+    onSuccess: (res) => {
+      addLocalOrder(res.order);
       addNotification({
-        title: `Order #${order.orderNumber} Confirmed`,
-        body: `Your KSTE LLC order is confirmed and being prepared for dispatch.`,
+        title: `Order #${res.order.orderNumber} ${res.redirectUrl ? 'Initiated' : 'Confirmed'}`,
+        body: res.redirectUrl
+          ? 'Redirecting to Antom secure payment authorization.'
+          : 'Your KSTE LLC order is confirmed and being prepared for dispatch.',
         type: 'order',
       });
       void qc.invalidateQueries({ queryKey: orderKeys.list(userId) });
