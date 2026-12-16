@@ -10,18 +10,7 @@ import {
   useProductsQuery,
 } from '@/features/catalog/hooks/use-catalog-queries';
 import { CategoryIcon } from '@/shared/components/CategoryIcon';
-import {
-  AlipayBadge,
-  DinersBadge,
-  DiscoverBadge,
-  EpsBadge,
-  IdealWeroBadge,
-  JKOPayBadge,
-  MastercardBadge,
-  MbWayBadge,
-  UnionPayBadge,
-  VisaBadge,
-} from '@/shared/components/PaymentMarks';
+import { AntomPaymentLogos } from '@/shared/components/PaymentMarks';
 import { ProductCard } from '@/shared/components/ProductCard';
 import { HERO_BANNER_IMAGE } from '@/shared/data/mock-catalog';
 
@@ -168,20 +157,11 @@ export function HomeView() {
           <div>
             <h3 className="text-sm font-bold text-kste-text">Global & China Payments via Antom</h3>
             <p className="mt-1 text-xs leading-relaxed text-kste-secondary">
-              Pay with UnionPay, JKOPay, Alipay, Visa, Mastercard, Discover, Diners, iDEAL | Wero,
-              EPS, MB WAY, Apple Pay & Google Pay.
+              Pay with Visa, Mastercard, American Express, Discover, UnionPay, JKOPay, Alipay,
+              Diners, iDEAL | Wero, EPS, MB WAY, Apple Pay & Google Pay.
             </p>
-            <div className="mt-2.5 flex flex-wrap gap-1">
-              <UnionPayBadge />
-              <JKOPayBadge />
-              <AlipayBadge />
-              <VisaBadge />
-              <MastercardBadge />
-              <DiscoverBadge />
-              <DinersBadge />
-              <IdealWeroBadge />
-              <EpsBadge />
-              <MbWayBadge />
+            <div className="mt-2.5">
+              <AntomPaymentLogos />
             </div>
           </div>
         </div>
@@ -195,7 +175,7 @@ export function HomeView() {
             <p className="mt-1 text-xs leading-relaxed text-kste-secondary">
               Transparent{' '}
               <Link href="/refund-policy" className="font-semibold text-kste-navy underline">
-                refund policy
+                Returns &amp; Refunds Policy
               </Link>{' '}
               and dedicated customer care at{' '}
               <Link href="/contact" className="font-semibold text-kste-navy underline">

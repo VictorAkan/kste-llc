@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 
 import { useCartStore } from '@/features/cart/store/use-cart-store';
+import { MajorCardLogos } from '@/shared/components/PaymentMarks';
 import {
   calculateOrderPricing,
   formatMoney,
@@ -246,6 +247,21 @@ export function CartView() {
               className="mt-2 flex h-13 w-full items-center justify-center rounded-2xl bg-kste-navy text-base font-bold text-white hover:bg-kste-navy-pressed">
               Checkout • {formatMoney(pricing.totalCents)}
             </Link>
+
+            <div className="space-y-2 border-t border-kste-border pt-3">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-semibold text-kste-secondary">
+                  Accepted cards:
+                </span>
+                <MajorCardLogos />
+              </div>
+              <p className="text-center text-[11px] text-kste-secondary">
+                Protected by our{' '}
+                <Link href="/refund-policy" className="font-semibold text-kste-navy underline">
+                  30-Day Returns &amp; Refunds Policy
+                </Link>
+              </p>
+            </div>
           </div>
         </div>
       </div>

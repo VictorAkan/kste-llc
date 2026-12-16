@@ -37,7 +37,7 @@ export function PolicyShell({ eyebrow, title, lastUpdated, children }: PolicyShe
               Privacy
             </Link>
             <Link href="/refund-policy" className="hover:underline">
-              Refunds
+              Returns &amp; Refunds
             </Link>
             <Link href="/shipping-policy" className="hover:underline">
               Shipping

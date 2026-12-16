@@ -1,42 +1,97 @@
 export function VisaBadge() {
   return (
-    <span className="inline-flex h-6 items-center rounded-[5px] border border-kste-border bg-kste-subtle px-1.5 text-[10px] font-black italic tracking-[0.4px] text-[#1A1F71]">
-      VISA
+    <span
+      role="img"
+      aria-label="Visa"
+      className="inline-flex h-6 items-center rounded-[5px] border border-kste-border bg-white px-2">
+      <svg width={32} height={11} viewBox="0 0 48 16" aria-hidden="true">
+        <text
+          x="24"
+          y="13"
+          textAnchor="middle"
+          fill="#1A1F71"
+          fontSize="14"
+          fontWeight="900"
+          fontStyle="italic"
+          fontFamily="Arial, Helvetica, sans-serif">
+          VISA
+        </text>
+      </svg>
     </span>
   );
 }
 
 export function MastercardBadge() {
   return (
-    <span className="inline-flex h-6 items-center rounded-[5px] border border-kste-border bg-white px-1.5">
-      <svg width={24} height={16} viewBox="0 0 30 20" aria-label="Mastercard">
+    <span
+      role="img"
+      aria-label="Mastercard"
+      className="inline-flex h-6 items-center rounded-[5px] border border-kste-border bg-white px-1.5">
+      <svg width={26} height={16} viewBox="0 0 30 20" aria-hidden="true">
         <circle cx={11} cy={10} r={8.5} fill="#EB001B" />
-        <circle cx={19} cy={10} r={8.5} fill="#F79E1B" fillOpacity={0.9} />
+        <circle cx={19} cy={10} r={8.5} fill="#F79E1B" fillOpacity={0.92} />
       </svg>
     </span>
   );
 }
 
-export function UnionPayBadge() {
+export function AmexBadge() {
   return (
-    <span className="inline-flex h-6 items-center gap-0.5 rounded-[5px] border border-kste-border bg-white px-1.5 text-[10px] font-extrabold tracking-tight">
-      <span className="rounded-[2px] bg-[#E21836] px-1 py-[1px] text-[9px] text-white">Union</span>
-      <span className="rounded-[2px] bg-[#00447C] px-1 py-[1px] text-[9px] text-white">Pay</span>
+    <span
+      role="img"
+      aria-label="American Express"
+      className="inline-flex h-6 items-center rounded-[5px] border border-[#016FD0] bg-[#016FD0] px-1.5">
+      <svg width={34} height={12} viewBox="0 0 46 16" aria-hidden="true">
+        <text
+          x="23"
+          y="12"
+          textAnchor="middle"
+          fill="#FFFFFF"
+          fontSize="11.5"
+          fontWeight="900"
+          letterSpacing="0.5"
+          fontFamily="Arial, Helvetica, sans-serif">
+          AMEX
+        </text>
+      </svg>
     </span>
   );
 }
 
 export function DiscoverBadge() {
   return (
-    <span className="inline-flex h-6 items-center rounded-[5px] border border-kste-border bg-white px-1.5 text-[9.5px] font-extrabold tracking-tight text-[#231F20]">
-      DISC<span className="text-[#FF6000]">O</span>VER
+    <span
+      role="img"
+      aria-label="Discover"
+      className="inline-flex h-6 items-center rounded-[5px] border border-kste-border bg-white px-1.5 text-[9.5px] font-extrabold tracking-tight text-[#231F20]">
+      DISC
+      <span
+        aria-hidden="true"
+        className="mx-[0.5px] inline-block h-2.5 w-2.5 rounded-full bg-[#FF6000]"
+      />
+      VER
+    </span>
+  );
+}
+
+export function UnionPayBadge() {
+  return (
+    <span
+      role="img"
+      aria-label="UnionPay"
+      className="inline-flex h-6 items-center gap-0.5 rounded-[5px] border border-kste-border bg-white px-1.5 text-[10px] font-extrabold tracking-tight">
+      <span className="rounded-[2px] bg-[#E21836] px-1 py-[1px] text-[9px] text-white">Union</span>
+      <span className="rounded-[2px] bg-[#00447C] px-1 py-[1px] text-[9px] text-white">Pay</span>
     </span>
   );
 }
 
 export function DinersBadge() {
   return (
-    <span className="inline-flex h-6 items-center gap-1 rounded-[5px] border border-kste-border bg-white px-1.5 text-[9.5px] font-bold text-[#004A97]">
+    <span
+      role="img"
+      aria-label="Diners Club"
+      className="inline-flex h-6 items-center gap-1 rounded-[5px] border border-kste-border bg-white px-1.5 text-[9.5px] font-bold text-[#004A97]">
       <span className="inline-block h-3 w-3 rounded-full border-2 border-[#004A97]" />
       <span>DINERS</span>
     </span>
@@ -82,6 +137,35 @@ export function MbWayBadge() {
     <span className="inline-flex h-6 items-center rounded-[5px] border border-[#CBD5E1] bg-[#1E293B] px-1.5 text-[9.5px] font-extrabold tracking-wide text-white">
       MB WAY
     </span>
+  );
+}
+
+export function MajorCardLogos() {
+  return (
+    <div className="flex flex-wrap items-center gap-1.5">
+      <VisaBadge />
+      <MastercardBadge />
+      <AmexBadge />
+      <DiscoverBadge />
+    </div>
+  );
+}
+
+export function AntomPaymentLogos() {
+  return (
+    <div className="flex flex-wrap items-center gap-1.5">
+      <VisaBadge />
+      <MastercardBadge />
+      <AmexBadge />
+      <DiscoverBadge />
+      <UnionPayBadge />
+      <DinersBadge />
+      <JKOPayBadge />
+      <AlipayBadge />
+      <IdealWeroBadge />
+      <EpsBadge />
+      <MbWayBadge />
+    </div>
   );
 }
 

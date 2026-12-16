@@ -1,18 +1,7 @@
 import Link from 'next/link';
 
 import { BrandLogo } from '@/shared/components/BrandLogo';
-import {
-  AlipayBadge,
-  DinersBadge,
-  DiscoverBadge,
-  EpsBadge,
-  IdealWeroBadge,
-  JKOPayBadge,
-  MastercardBadge,
-  MbWayBadge,
-  UnionPayBadge,
-  VisaBadge,
-} from '@/shared/components/PaymentMarks';
+import { AntomPaymentLogos } from '@/shared/components/PaymentMarks';
 
 export function Footer() {
   return (
@@ -38,20 +27,9 @@ export function Footer() {
 
           <div className="pt-2">
             <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-kste-secondary">
-              Accepted Antom Payment Methods
+              Accepted Payment Methods
             </p>
-            <div className="flex flex-wrap items-center gap-1.5">
-              <UnionPayBadge />
-              <JKOPayBadge />
-              <AlipayBadge />
-              <VisaBadge />
-              <MastercardBadge />
-              <DiscoverBadge />
-              <DinersBadge />
-              <IdealWeroBadge />
-              <EpsBadge />
-              <MbWayBadge />
-            </div>
+            <AntomPaymentLogos />
           </div>
         </div>
 
@@ -144,7 +122,7 @@ export function Footer() {
             </li>
             <li>
               <Link href="/refund-policy" className="hover:text-kste-text">
-                Refund & Return Policy
+                Returns &amp; Refunds Policy
               </Link>
             </li>
             <li>

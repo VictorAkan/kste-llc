@@ -19,17 +19,7 @@ import { useAuthStore } from '@/features/auth/store/use-auth-store';
 import { useCartStore } from '@/features/cart/store/use-cart-store';
 import { useProductQuery } from '@/features/catalog/hooks/use-catalog-queries';
 import { useWishlistStore } from '@/features/wishlist/store/use-wishlist-store';
-import {
-  DinersBadge,
-  DiscoverBadge,
-  EpsBadge,
-  IdealWeroBadge,
-  JKOPayBadge,
-  MastercardBadge,
-  MbWayBadge,
-  UnionPayBadge,
-  VisaBadge,
-} from '@/shared/components/PaymentMarks';
+import { AntomPaymentLogos } from '@/shared/components/PaymentMarks';
 import { formatMoney, getDiscountPercent } from '@/shared/lib/formatters';
 
 export function ProductDetailView({ id }: { id: string }) {
@@ -297,22 +287,16 @@ export function ProductDetailView({ id }: { id: string }) {
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <RotateCcw size={14} className="shrink-0 text-kste-navy" />
-                30-day complimentary returns
+                <Link href="/refund-policy" className="underline hover:text-kste-text">
+                  30-day Returns &amp; Refunds
+                </Link>
               </span>
               <span className="inline-flex items-center gap-1.5 sm:col-span-2">
                 <ShieldCheck size={14} className="shrink-0 text-kste-navy" />
                 Verified checkout via Antom Global Payments:
               </span>
-              <div className="flex flex-wrap items-center gap-1.5 sm:col-span-2">
-                <UnionPayBadge />
-                <JKOPayBadge />
-                <VisaBadge />
-                <MastercardBadge />
-                <DiscoverBadge />
-                <DinersBadge />
-                <IdealWeroBadge />
-                <EpsBadge />
-                <MbWayBadge />
+              <div className="sm:col-span-2">
+                <AntomPaymentLogos />
               </div>
             </div>
           </div>

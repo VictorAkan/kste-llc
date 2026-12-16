@@ -24,6 +24,7 @@ import { useCheckoutMutation } from '@/features/orders/hooks/use-orders-queries'
 import { useOrdersStore } from '@/features/orders/store/use-orders-store';
 import {
   AlipayBadge,
+  AmexBadge,
   AppleLogo,
   DinersBadge,
   DiscoverBadge,
@@ -392,14 +393,15 @@ export function CheckoutView() {
                 Global & China Cards via Antom
               </p>
               <p className="text-xs text-kste-secondary">
-                UnionPay, Visa, Mastercard, Discover, Diners Club & 3DS Secure
+                Visa, Mastercard, American Express, Discover, UnionPay, Diners Club & 3DS Secure
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-1.5">
-              <UnionPayBadge />
               <VisaBadge />
               <MastercardBadge />
+              <AmexBadge />
               <DiscoverBadge />
+              <UnionPayBadge />
               <DinersBadge />
               <span
                 className={`ml-1 flex h-5 w-5 items-center justify-center rounded-full ${
