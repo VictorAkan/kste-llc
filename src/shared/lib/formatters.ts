@@ -1,13 +1,17 @@
-export const FREE_SHIPPING_THRESHOLD_CENTS = 15000;
-export const STANDARD_SHIPPING_CENTS = 1200;
+export const FREE_SHIPPING_THRESHOLD_CENTS = 25000;
+export const STANDARD_SHIPPING_CENTS = 1500;
 export const TAX_RATE = 0.08;
 
 export function formatMoney(cents: number, options?: { stripZeroCents?: boolean }): string {
   const dollars = cents / 100;
-  if (options?.stripZeroCents && cents % 100 === 0) {
-    return `$${Math.round(dollars)}`;
+  const isWhole = cents % 100 === 0;
+  if (options?.stripZeroCents && isWhole) {
+    return `$${Math.round(dollars).toLocaleString('en-US')}`;
   }
-  return `$${dollars.toFixed(2)}`;
+  return `$${dollars.toLocaleString('en-US', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })}`;
 }
 
 export function getDiscountPercent(

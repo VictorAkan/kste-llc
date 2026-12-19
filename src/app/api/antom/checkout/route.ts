@@ -16,7 +16,7 @@ const checkoutRequestSchema = z.object({
         colorName: z.string().min(1),
         size: z.string().min(1),
         quantity: z.number().int().min(1).max(20),
-        unitPriceCents: z.number().int().min(10000).max(20000).optional(),
+        unitPriceCents: z.number().int().min(100).max(5000000).optional(),
       })
     )
     .min(1),

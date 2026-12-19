@@ -93,6 +93,28 @@ export function CategoryIcon({ iconName, color = '#2F2F33', size = 26 }: Categor
           <path d="M8 12H16" stroke={color} strokeWidth={1.2} strokeLinecap="round" />
         </svg>
       );
+    case 'watch':
+      return (
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="none">
+          <rect x={9} y={2.5} width={6} height={3.5} rx={1} stroke={color} strokeWidth={1.5} />
+          <rect x={9} y={18} width={6} height={3.5} rx={1} stroke={color} strokeWidth={1.5} />
+          <circle cx={12} cy={12} r={5.5} stroke={color} strokeWidth={1.6} fill="rgba(0,0,0,0.05)" />
+          <path d="M12 9.5V12L14 13.5" stroke={color} strokeWidth={1.5} strokeLinecap="round" />
+        </svg>
+      );
+    case 'home':
+      return (
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="none">
+          <path
+            d="M4 11L12 4.5L20 11V19.5H4V11Z"
+            stroke={color}
+            strokeWidth={1.6}
+            strokeLinejoin="round"
+            fill="rgba(0,0,0,0.05)"
+          />
+          <path d="M9.5 19.5V14H14.5V19.5" stroke={color} strokeWidth={1.5} />
+        </svg>
+      );
     case 'tag':
       return (
         <svg width={size} height={size} viewBox="0 0 24 24" fill="none">

@@ -7,7 +7,16 @@ export interface Category {
   id: string;
   slug: string;
   name: string;
-  iconName: 'shirt' | 'pants' | 'jacket' | 'bag' | 'tag' | 'dress' | 'shoe';
+  iconName:
+    | 'shirt'
+    | 'pants'
+    | 'jacket'
+    | 'bag'
+    | 'tag'
+    | 'dress'
+    | 'shoe'
+    | 'watch'
+    | 'home';
   sortOrder: number;
   isHighlight: boolean;
   accentColor: string | null;
@@ -18,6 +27,8 @@ export interface Product {
   slug: string;
   brand?: string;
   sku?: string;
+  badgeLabel?: 'New Season' | 'Pre-Owned' | null;
+  gender?: 'women' | 'men' | 'unisex';
   name: string;
   subtitle: string | null;
   description: string;

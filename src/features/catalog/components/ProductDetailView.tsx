@@ -127,7 +127,9 @@ export function ProductDetailView({ id }: { id: string }) {
             <div className="flex items-start justify-between gap-4">
               <div>
                 <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-kste-navy">
-                  {product.brand ?? 'KSTE STUDIO'} • {product.sku ?? 'IN STOCK'}
+                  {product.brand ?? 'KSTE STUDIO'}
+                  {product.badgeLabel ? ` • ${product.badgeLabel}` : ''} •{' '}
+                  {product.sku ?? 'IN STOCK'}
                 </p>
                 <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-kste-text sm:text-3xl">
                   {product.name}
@@ -152,12 +154,20 @@ export function ProductDetailView({ id }: { id: string }) {
             </div>
 
             <div className="mt-4 flex flex-wrap items-baseline gap-3">
-              <span className="text-2xl font-extrabold text-kste-text">
+              {product.compareAtPriceCents ? (
+                <span className="text-lg text-kste-muted-text line-through">
+                  {formatMoney(product.compareAtPriceCents)}
+                </span>
+              ) : null}
+              <span
+                className={`text-2xl font-extrabold ${
+                  product.isOnSale ? 'text-[#B91C1C]' : 'text-kste-text'
+                }`}>
                 {formatMoney(product.priceCents)} USD
               </span>
-              {product.compareAtPriceCents ? (
-                <span className="text-base text-kste-muted-text line-through">
-                  {formatMoney(product.compareAtPriceCents)}
+              {discountPct ? (
+                <span className="rounded-md bg-[#FEE2E2] px-2 py-0.5 text-xs font-bold text-[#B91C1C]">
+                  -{discountPct}%
                 </span>
               ) : null}
               <span className="rounded-full bg-[#ECFDF5] px-2.5 py-0.5 text-xs font-bold text-kste-green">
@@ -283,7 +293,7 @@ export function ProductDetailView({ id }: { id: string }) {
             <div className="grid gap-2 rounded-2xl bg-kste-bg p-3.5 text-xs text-kste-secondary sm:grid-cols-2">
               <span className="inline-flex items-center gap-1.5">
                 <Truck size={14} className="shrink-0 text-kste-green" />
-                Free shipping on orders $150+
+                Free shipping on orders $250+
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <RotateCcw size={14} className="shrink-0 text-kste-navy" />

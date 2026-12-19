@@ -45,30 +45,24 @@ function mapCategory(row: RawCategoryRow): Category {
   };
 }
 
-function normalizePriceRange(priceCents: number): number {
-  if (priceCents >= 10000 && priceCents <= 20000) return priceCents;
-  if (priceCents < 10000) return Math.min(19800, Math.max(10500, priceCents + 9500));
-  return 19800;
-}
-
 function mapProduct(row: RawProductRow): Product {
   const categorySlug = Array.isArray(row.categories)
     ? row.categories[0]?.slug ?? 'tops'
     : row.categories?.slug ?? 'tops';
-
-  const normalizedPrice = normalizePriceRange(row.price_cents);
 
   return {
     id: row.id,
     slug: row.slug,
     brand: 'KSTE STUDIO',
     sku: `KSTE-${row.id.slice(-4).toUpperCase()}`,
+    badgeLabel: row.is_new_arrival ? 'New Season' : null,
+    gender: 'unisex',
     name: row.name,
     subtitle: row.subtitle,
     description: row.description,
-    priceCents: normalizedPrice,
+    priceCents: row.price_cents,
     compareAtPriceCents:
-      row.compare_at_price_cents && row.compare_at_price_cents > normalizedPrice
+      row.compare_at_price_cents && row.compare_at_price_cents > row.price_cents
         ? row.compare_at_price_cents
         : null,
     categoryId: row.category_id,
@@ -106,6 +100,10 @@ export async function fetchCategories(): Promise<Category[]> {
   for (const cat of remote) bySlug.set(cat.slug, cat);
   for (const seed of SEED_CATEGORIES) {
     if (!bySlug.has(seed.slug)) bySlug.set(seed.slug, seed);
+    else {
+      // Keep updated label/icon metadata from SEED_CATEGORIES
+      bySlug.set(seed.slug, { ...bySlug.get(seed.slug)!, ...seed });
+    }
   }
   return Array.from(bySlug.values()).sort((a, b) => a.sortOrder - b.sortOrder);
 }

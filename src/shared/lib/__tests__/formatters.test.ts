@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import test from 'node:test';
 
-import { SEED_PRODUCTS } from '@/shared/data/mock-catalog';
+import { SEED_CATEGORIES, SEED_PRODUCTS } from '@/shared/data/mock-catalog';
 import {
   buildAntomContentToSign,
   signAntomRequest,
@@ -17,29 +17,32 @@ import {
   getDiscountPercent,
 } from '../formatters';
 
-test('web formatMoney formats cents and strips zero cents when requested', () => {
+test('web formatMoney formats cents with comma grouping and strips zero cents when requested', () => {
   assert.equal(formatMoney(14800), '$148.00');
   assert.equal(formatMoney(14800, { stripZeroCents: true }), '$148');
+  assert.equal(formatMoney(119700, { stripZeroCents: true }), '$1,197');
+  assert.equal(formatMoney(280600, { stripZeroCents: true }), '$2,806');
   assert.equal(formatMoney(14150, { stripZeroCents: true }), '$141.50');
-  assert.equal(getDiscountPercent(12000, 15000), 20);
+  assert.equal(getDiscountPercent(4600, 9200), 50);
+  assert.equal(getDiscountPercent(8200, 41100), 80);
 });
 
-test('web calculateOrderPricing applies $150 free shipping threshold and promo codes', () => {
-  const under = calculateOrderPricing(12800);
-  assert.equal(under.shippingCents, 1200);
-  assert.equal(under.taxCents, 1024);
-  assert.equal(under.totalCents, 15024);
+test('web calculateOrderPricing applies $250 free shipping threshold and promo codes', () => {
+  const under = calculateOrderPricing(16800);
+  assert.equal(under.shippingCents, 1500);
+  assert.equal(under.taxCents, 1344);
+  assert.equal(under.totalCents, 19644);
 
-  const over = calculateOrderPricing(16500);
+  const over = calculateOrderPricing(280600);
   assert.equal(over.shippingCents, 0);
-  assert.equal(over.taxCents, 1320);
-  assert.equal(over.totalCents, 17820);
+  assert.equal(over.taxCents, 22448);
+  assert.equal(over.totalCents, 303048);
 
-  const promo = calculateOrderPricing(15000, 'KSTE10');
-  assert.equal(promo.discountCents, 1500);
+  const promo = calculateOrderPricing(30000, 'KSTE10');
+  assert.equal(promo.discountCents, 3000);
   assert.equal(promo.shippingCents, 0);
-  assert.equal(promo.taxCents, 1080);
-  assert.equal(promo.totalCents, 14580);
+  assert.equal(promo.taxCents, 2160);
+  assert.equal(promo.totalCents, 29160);
 });
 
 test('web card helpers format and detect Global & China card brands', () => {
@@ -53,12 +56,30 @@ test('web card helpers format and detect Global & China card brands', () => {
   assert.equal(detectCardBrand('378282246310005'), 'Amex');
 });
 
-test('catalog contains >= 20 products all priced strictly between $100 and $200', () => {
-  assert.ok(SEED_PRODUCTS.length >= 20, `Expected >= 20 products, got ${SEED_PRODUCTS.length}`);
-  for (const product of SEED_PRODUCTS) {
+test('catalog contains >= 45 products spanning all non-sale categories and Farfetch screenshot items', () => {
+  assert.ok(SEED_PRODUCTS.length >= 45, `Expected >= 45 products, got ${SEED_PRODUCTS.length}`);
+
+  const nonSaleCategories = SEED_CATEGORIES.filter((c) => c.slug !== 'sale');
+  for (const cat of nonSaleCategories) {
+    const count = SEED_PRODUCTS.filter((p) => p.categorySlug === cat.slug).length;
+    assert.ok(count >= 4, `Category ${cat.slug} only has ${count} products`);
+  }
+
+  const requiredSlugs = [
+    'lv-1996-monogram-petit-noe',
+    'goyard-2023-mini-anjou-tote',
+    'goyard-2017-senat-mm-clutch',
+    'chanel-2019-lambskin-evening-clutch',
+    'rick-owens-drkshdw-strobe-jeans',
+    'hoka-mafate-speed-4-lite-sneakers',
+    'zegna-stripe-detail-wool-jumper',
+    'd1-milano-dual-navy-automatic-40mm',
+    'ralph-lauren-home-polo-bear-blanket',
+  ];
+  for (const slug of requiredSlugs) {
     assert.ok(
-      product.priceCents >= 10000 && product.priceCents <= 20000,
-      `Product ${product.slug} price ${product.priceCents} is outside $100–$200`
+      SEED_PRODUCTS.some((p) => p.slug === slug),
+      `Missing Farfetch product ${slug}`
     );
   }
 });
@@ -70,8 +91,8 @@ test('Antom RSA256 signing and verification roundtrip succeeds', () => {
     privateKeyEncoding: { type: 'pkcs8', format: 'pem' },
   });
 
-  const body = JSON.stringify({ paymentRequestId: 'REQ_1', paymentAmount: { currency: 'USD', value: '14800' } });
-  const requestTime = '2026-12-15T14:00:00.000Z';
+  const body = JSON.stringify({ paymentRequestId: 'REQ_1', paymentAmount: { currency: 'USD', value: '280600' } });
+  const requestTime = '2026-12-19T14:00:00.000Z';
   const clientId = 'SANDBOX_KSTE_001';
   const httpUri = '/ams/api/v1/payments/pay';
 

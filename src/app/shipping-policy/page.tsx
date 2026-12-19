@@ -27,7 +27,7 @@ export default function ShippingPolicyPage() {
         <ul>
           <li>
             <strong>United States Standard Shipping:</strong> Complimentary on orders of{' '}
-            <strong>$150.00 USD or more</strong> ($12.00 USD flat rate under $150.00).
+            <strong>$250.00 USD or more</strong> ($15.00 USD flat rate under $250.00).
             Estimated delivery: <strong>3–5 business days</strong>.
           </li>
           <li>

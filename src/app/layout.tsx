@@ -7,9 +7,9 @@ import { Navbar } from '@/shared/components/Navbar';
 import { Providers } from '@/shared/components/Providers';
 
 export const metadata: Metadata = {
-  title: 'KSTE LLC — Contemporary Retail Clothing Store',
+  title: 'KSTE LLC — Global Luxury & Contemporary Clothing Store',
   description:
-    'Shop KSTE LLC contemporary outerwear, silk dresses, Italian wool coats, selvedge denim, footwear, and leather accessories ($100–$200 USD) with secure Antom Global Payments.',
+    'Shop KSTE LLC designer apparel, pre-owned luxury handbags, watches, footwear, outerwear, and homeware with secure Antom Global Payments.',
 };
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {

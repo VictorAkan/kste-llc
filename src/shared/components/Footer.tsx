@@ -10,8 +10,8 @@ export function Footer() {
         <div className="space-y-3 md:col-span-2">
           <BrandLogo />
           <p className="max-w-sm text-sm leading-relaxed text-kste-secondary">
-            Contemporary luxury-grade apparel, Italian wool outerwear, Japanese selvedge denim,
-            and fine leather goods curated at $100–$200 USD.
+            Global luxury &amp; contemporary apparel, pre-owned archive handbags, fine watches,
+            footwear, and designer homeware curated at KSTE LLC.
           </p>
           <div className="space-y-1 text-xs text-kste-secondary">
             <p className="font-bold text-kste-text">KSTE LLC — Registered Retail Clothing Store</p>
@@ -62,8 +62,23 @@ export function Footer() {
               </Link>
             </li>
             <li>
+              <Link href="/shop?category=bags" className="hover:text-kste-text">
+                Bags &amp; Clutches
+              </Link>
+            </li>
+            <li>
+              <Link href="/shop?category=watches" className="hover:text-kste-text">
+                Watches
+              </Link>
+            </li>
+            <li>
+              <Link href="/shop?category=home" className="hover:text-kste-text">
+                Homeware
+              </Link>
+            </li>
+            <li>
               <Link href="/shop?category=accessories" className="hover:text-kste-text">
-                Bags & Accessories
+                Accessories
               </Link>
             </li>
             <li>

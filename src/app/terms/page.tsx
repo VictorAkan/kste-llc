@@ -30,8 +30,8 @@ export default function TermsPage() {
           All apparel, footwear, and accessories displayed on KSTE LLC include detailed
           material specifications, sizing options, and pricing listed in{' '}
           <strong>United States Dollars (USD)</strong>. Applicable sales tax (8% where
-          required) and shipping fees (free on orders of $150.00 USD or more; $12.00 USD
-          standard shipping under $150.00) are calculated transparently before payment
+          required) and shipping fees (free on orders of $250.00 USD or more; $15.00 USD
+          standard shipping under $250.00) are calculated transparently before payment
           authorization.
         </p>
       </section>
@@ -40,9 +40,9 @@ export default function TermsPage() {
         <h2>3. Payment Processing via Antom</h2>
         <p>
           Payments are securely processed through <strong>Antom Global Payments</strong>.
-          Supported methods include Global & China Cards (UnionPay, Visa, Mastercard, Discover,
-          Diners Club), Digital Wallets (JKOPay, Alipay, MB WAY, Apple Pay, Google Pay), and
-          Online Banking (iDEAL | Wero, EPS). KSTE LLC does not store raw card numbers or CVV
+          Supported methods include Global &amp; China Cards (Visa, Mastercard, American
+          Express, Discover, UnionPay, Diners Club), Digital Wallets (JKOPay, Alipay, MB WAY,
+          Apple Pay, Google Pay), and Online Banking (iDEAL | Wero, EPS). KSTE LLC does not store raw card numbers or CVV
           codes on its servers.
         </p>
       </section>

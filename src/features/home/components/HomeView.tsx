@@ -15,10 +15,15 @@ import { ProductCard } from '@/shared/components/ProductCard';
 import { HERO_BANNER_IMAGE } from '@/shared/data/mock-catalog';
 
 export function HomeView() {
-  const [activeCategorySlug, setActiveCategorySlug] = useState('tops');
+  const [activeCategorySlug, setActiveCategorySlug] = useState('bags');
   const { data: categories = [] } = useCategoriesQuery();
-  const { data: popularProducts } = useProductsQuery({ onlyPopular: true });
-  const { data: saleProducts } = useProductsQuery({ categorySlug: 'sale' });
+  const { allProducts, data: popularProducts } = useProductsQuery({ onlyPopular: true });
+  const { data: saleProducts } = useProductsQuery({
+    categorySlug: 'sale',
+    sortBy: 'discount-desc',
+  });
+  const { data: watchProducts } = useProductsQuery({ categorySlug: 'watches' });
+  const { data: homeProducts } = useProductsQuery({ categorySlug: 'home' });
 
   return (
     <div className="mx-auto max-w-7xl px-4 pb-12 pt-6 sm:px-6 lg:px-8">
@@ -27,7 +32,7 @@ export function HomeView() {
         <div className="relative h-[340px] w-full sm:h-[400px] lg:h-[440px]">
           <Image
             src={HERO_BANNER_IMAGE}
-            alt="KSTE LLC New Season Luxury & Contemporary Apparel"
+            alt="KSTE LLC Global Designer Fashion & Luxury Archive"
             fill
             priority
             sizes="(max-width: 1280px) 100vw, 1280px"
@@ -39,28 +44,34 @@ export function HomeView() {
             <div className="max-w-xl">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white backdrop-blur-sm">
                 <Sparkles size={13} />
-                KSTE LLC • Global Contemporary Apparel ($100–$200)
+                KSTE LLC • Global Designer &amp; Archive Luxury
               </span>
               <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
-                NEW SEASON EDIT
+                DESIGNER SEASON EDIT
               </h1>
               <p className="mt-3 text-sm leading-relaxed text-white/85 sm:text-base">
-                Italian virgin wool coats, mulberry silk dresses, Goodyear-welted boots, and
-                480gsm French terry essentials — curated between $100 and $200 USD.
+                Pre-owned icons from Louis Vuitton, Goyard, CHANEL &amp; Loewe alongside new
+                season Zegna, Rick Owens DRKSHDW, HOKA, D1 Milano &amp; Ralph Lauren Home.
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
               <Link
-                href="/shop"
-                className="inline-flex items-center gap-2 rounded-full border border-white/80 bg-black/45 px-6 py-3 text-sm font-semibold text-white backdrop-blur-sm transition-all hover:bg-white hover:text-kste-text">
-                <span>Explore 24 Pieces</span>
+                href="/shop?gender=women"
+                className="inline-flex items-center gap-2 rounded-full border border-white/80 bg-black/45 px-5 py-3 text-sm font-semibold text-white backdrop-blur-sm transition-all hover:bg-white hover:text-kste-text">
+                <span>Shop Women</span>
+                <ArrowRight size={16} />
+              </Link>
+              <Link
+                href="/shop?gender=men"
+                className="inline-flex items-center gap-2 rounded-full border border-white/80 bg-black/45 px-5 py-3 text-sm font-semibold text-white backdrop-blur-sm transition-all hover:bg-white hover:text-kste-text">
+                <span>Shop Men</span>
                 <ArrowRight size={16} />
               </Link>
               <Link
                 href="/shop?category=sale"
                 className="inline-flex items-center gap-2 rounded-full bg-kste-sale px-5 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90">
-                Shop Sale Edit
+                Shop Sale (Up to 80% Off)
               </Link>
             </div>
           </div>
@@ -76,12 +87,12 @@ export function HomeView() {
           <Link
             href="/shop"
             className="inline-flex items-center gap-1 text-sm font-medium text-kste-secondary hover:text-kste-text">
-            <span>View all 24 styles</span>
+            <span>View all {allProducts.length} pieces</span>
             <ChevronRight size={16} />
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-5 lg:grid-cols-10">
           {categories.map((category) => {
             const isSale = category.isHighlight;
             const isActive = activeCategorySlug === category.slug && !isSale;
@@ -90,7 +101,7 @@ export function HomeView() {
                 key={category.id}
                 href={`/shop?category=${category.slug}`}
                 onMouseEnter={() => setActiveCategorySlug(category.slug)}
-                className={`flex h-24 flex-col items-center justify-center gap-2 rounded-2xl px-3 transition-all ${
+                className={`flex h-24 flex-col items-center justify-center gap-2 rounded-2xl px-2 text-center transition-all ${
                   isSale
                     ? 'bg-kste-sale text-white shadow-sm hover:opacity-95'
                     : isActive
@@ -100,24 +111,26 @@ export function HomeView() {
                 <CategoryIcon
                   iconName={category.iconName}
                   color={isSale ? '#FFFFFF' : '#2E2E32'}
-                  size={26}
+                  size={24}
                 />
-                <span className="text-xs font-semibold sm:text-sm">{category.name}</span>
+                <span className="text-[11.5px] font-semibold leading-tight sm:text-xs">
+                  {category.name}
+                </span>
               </Link>
             );
           })}
         </div>
       </section>
 
-      {/* Popular Now */}
+      {/* Popular Luxury & Archive Icons */}
       <section className="mt-12">
         <div className="mb-4 flex items-center justify-between">
           <div>
             <h2 className="text-xl font-bold tracking-tight text-kste-text sm:text-2xl">
-              Popular Now
+              Popular Luxury &amp; Archive Icons
             </h2>
             <p className="text-xs text-kste-secondary">
-              Most-saved pieces across outerwear, denim, silk, footwear, and leather goods
+              Curated handbags, timepieces, runway denim, knitwear, and performance sneakers
             </p>
           </div>
           <Link
@@ -142,10 +155,9 @@ export function HomeView() {
             <Truck size={20} />
           </div>
           <div>
-            <h3 className="text-sm font-bold text-kste-text">Complimentary Shipping $150+</h3>
+            <h3 className="text-sm font-bold text-kste-text">Complimentary Courier $250+</h3>
             <p className="mt-1 text-xs leading-relaxed text-kste-secondary">
-              Dispatched within 1–2 business days with tracked 3–5 day US delivery & global
-              express options.
+              Dispatched within 1–2 business days with insured DHL/UPS tracked delivery worldwide.
             </p>
           </div>
         </div>
@@ -155,10 +167,10 @@ export function HomeView() {
             <ShieldCheck size={20} />
           </div>
           <div>
-            <h3 className="text-sm font-bold text-kste-text">Global & China Payments via Antom</h3>
+            <h3 className="text-sm font-bold text-kste-text">Global &amp; China Payments via Antom</h3>
             <p className="mt-1 text-xs leading-relaxed text-kste-secondary">
               Pay with Visa, Mastercard, American Express, Discover, UnionPay, JKOPay, Alipay,
-              Diners, iDEAL | Wero, EPS, MB WAY, Apple Pay & Google Pay.
+              Diners, iDEAL | Wero, EPS, MB WAY, Apple Pay &amp; Google Pay.
             </p>
             <div className="mt-2.5">
               <AntomPaymentLogos />
@@ -187,22 +199,63 @@ export function HomeView() {
         </div>
       </section>
 
+      {/* Watches & Homeware Highlights */}
+      <section className="mt-12 grid gap-10 lg:grid-cols-2">
+        <div>
+          <div className="mb-4 flex items-center justify-between">
+            <h2 className="text-xl font-bold tracking-tight text-kste-text">
+              Timepieces &amp; Watches
+            </h2>
+            <Link
+              href="/shop?category=watches"
+              className="inline-flex items-center gap-1 text-sm font-medium text-kste-secondary hover:text-kste-text">
+              <span>Shop Watches</span>
+              <ChevronRight size={16} />
+            </Link>
+          </div>
+          <div className="grid grid-cols-2 gap-4">
+            {watchProducts.slice(0, 4).map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <div className="mb-4 flex items-center justify-between">
+            <h2 className="text-xl font-bold tracking-tight text-kste-text">
+              Homeware &amp; Textiles
+            </h2>
+            <Link
+              href="/shop?category=home"
+              className="inline-flex items-center gap-1 text-sm font-medium text-kste-secondary hover:text-kste-text">
+              <span>Shop Homeware</span>
+              <ChevronRight size={16} />
+            </Link>
+          </div>
+          <div className="grid grid-cols-2 gap-4">
+            {homeProducts.slice(0, 4).map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Curated Sale Edit */}
       {saleProducts.length > 0 ? (
         <section className="mt-12">
           <div className="mb-4 flex items-center justify-between">
             <div>
               <h2 className="text-xl font-bold tracking-tight text-kste-text sm:text-2xl">
-                The Sale Edit
+                The Designer Sale Edit
               </h2>
               <p className="text-xs text-kste-secondary">
-                Seasonal markdowns on outerwear, silk dresses, knitwear, and leather goods
+                Markdowns up to 80% off on watches, pre-owned luxury bags, outerwear, and knitwear
               </p>
             </div>
             <Link
               href="/shop?category=sale"
               className="inline-flex items-center gap-1 text-sm font-medium text-kste-sale hover:opacity-80">
-              <span>Shop all sale</span>
+              <span>Shop all sale ({saleProducts.length})</span>
               <ChevronRight size={16} />
             </Link>
           </div>
