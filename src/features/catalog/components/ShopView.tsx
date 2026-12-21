@@ -10,6 +10,7 @@ import {
   type ProductFilterOptions,
 } from '@/features/catalog/hooks/use-catalog-queries';
 import { ProductCard } from '@/shared/components/ProductCard';
+import { KsteInlineLoader, ProductCardSkeletonGrid } from '@/shared/components/StoreLoaders';
 
 const SORT_OPTIONS: { key: NonNullable<ProductFilterOptions['sortBy']>; label: string }[] = [
   { key: 'featured', label: 'Our Picks (Featured)' },
@@ -29,6 +30,16 @@ const PRICE_TIERS: { id: PriceTier; label: string }[] = [
   { id: '900-plus', label: '$900+' },
 ];
 
+const CONDITION_FILTERS: {
+  id: NonNullable<ProductFilterOptions['condition']>;
+  label: string;
+}[] = [
+  { id: 'all', label: 'All Pieces' },
+  { id: 'sale', label: 'Sale Markdowns' },
+  { id: 'pre-owned', label: 'Pre-Owned Archive' },
+  { id: 'new-season', label: 'New Season' },
+];
+
 const GENDER_TABS: { id: 'all' | 'women' | 'men'; label: string }[] = [
   { id: 'all', label: 'All Edit' },
   { id: 'women', label: 'Shop Women' },
@@ -41,6 +52,9 @@ export function ShopView() {
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState<NonNullable<ProductFilterOptions['sortBy']>>('featured');
   const [priceTier, setPriceTier] = useState<PriceTier>('all');
+  const [selectedBrand, setSelectedBrand] = useState('all');
+  const [selectedCondition, setSelectedCondition] =
+    useState<NonNullable<ProductFilterOptions['condition']>>('all');
 
   const selectedCategory = searchParams.get('category') ?? 'all';
   const genderParam = searchParams.get('gender');
@@ -49,13 +63,27 @@ export function ShopView() {
   const onlyNewArrivals = searchParams.get('filter') === 'new';
 
   const { data: categories = [] } = useCategoriesQuery();
-  const { data: baseProducts, isLoading } = useProductsQuery({
+  const {
+    data: baseProducts,
+    allProducts,
+    isLoading,
+  } = useProductsQuery({
     categorySlug: selectedCategory,
     gender: selectedGender,
+    brand: selectedBrand,
+    condition: selectedCondition,
     search: searchQuery,
     onlyNewArrivals,
     sortBy,
   });
+
+  const brandOptions = useMemo(() => {
+    const unique = new Set<string>();
+    for (const p of allProducts) {
+      if (p.brand) unique.add(p.brand);
+    }
+    return Array.from(unique).sort((a, b) => a.localeCompare(b));
+  }, [allProducts]);
 
   const products = useMemo(() => {
     if (priceTier === 'all') return baseProducts;
@@ -131,13 +159,13 @@ export function ShopView() {
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <div className="flex h-11 w-full items-center gap-2.5 rounded-xl border border-kste-border-warm bg-white px-3.5 sm:w-72">
+          <div className="flex h-11 w-full items-center gap-2.5 rounded-xl border border-kste-border-warm bg-white px-3.5 sm:w-64">
             <Search size={17} className="text-kste-secondary" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search Goyard, LV, Zegna, HOKA..."
+              placeholder="Search Goyard, Prada, Miu Miu..."
               className="w-full bg-transparent text-sm text-kste-text outline-none placeholder:text-kste-muted-text"
             />
             {searchQuery ? (
@@ -149,6 +177,21 @@ export function ShopView() {
                 <X size={15} />
               </button>
             ) : null}
+          </div>
+
+          <div className="inline-flex h-11 items-center rounded-xl border border-kste-border bg-white px-3">
+            <select
+              value={selectedBrand}
+              onChange={(e) => setSelectedBrand(e.target.value)}
+              aria-label="Filter by designer brand"
+              className="max-w-44 bg-transparent text-sm font-semibold text-kste-text outline-none">
+              <option value="all">All Designers ({brandOptions.length})</option>
+              {brandOptions.map((brand) => (
+                <option key={brand} value={brand}>
+                  {brand}
+                </option>
+              ))}
+            </select>
           </div>
 
           <div className="inline-flex h-11 items-center gap-2 rounded-xl border border-kste-border bg-white px-3">
@@ -180,7 +223,7 @@ export function ShopView() {
               ? 'bg-kste-navy text-white'
               : 'bg-kste-tile text-kste-text hover:bg-white'
           }`}>
-          All
+          All ({allProducts.length})
         </button>
 
         <button
@@ -214,44 +257,69 @@ export function ShopView() {
         })}
       </div>
 
-      {/* Price Tier Filter */}
-      <div className="mt-3 flex flex-wrap items-center gap-2">
-        <span className="text-xs font-bold uppercase tracking-wider text-kste-secondary">
-          Price Range:
-        </span>
-        {PRICE_TIERS.map((tier) => (
-          <button
-            key={tier.id}
-            type="button"
-            onClick={() => setPriceTier(tier.id)}
-            className={`rounded-lg border px-3 py-1 text-xs font-semibold transition-colors ${
-              priceTier === tier.id
-                ? 'border-kste-navy bg-white text-kste-navy shadow-sm'
-                : 'border-transparent bg-transparent text-kste-secondary hover:bg-white/60 hover:text-kste-text'
-            }`}>
-            {tier.label}
-          </button>
-        ))}
+      {/* Price Tier & Condition Filters */}
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-1.5">
+          <span className="text-xs font-bold uppercase tracking-wider text-kste-secondary">
+            Price:
+          </span>
+          {PRICE_TIERS.map((tier) => (
+            <button
+              key={tier.id}
+              type="button"
+              onClick={() => setPriceTier(tier.id)}
+              className={`rounded-lg border px-3 py-1 text-xs font-semibold transition-colors ${
+                priceTier === tier.id
+                  ? 'border-kste-navy bg-white text-kste-navy shadow-sm'
+                  : 'border-transparent bg-transparent text-kste-secondary hover:bg-white/60 hover:text-kste-text'
+              }`}>
+              {tier.label}
+            </button>
+          ))}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-1.5">
+          <span className="text-xs font-bold uppercase tracking-wider text-kste-secondary">
+            Edit:
+          </span>
+          {CONDITION_FILTERS.map((cond) => (
+            <button
+              key={cond.id}
+              type="button"
+              onClick={() => setSelectedCondition(cond.id)}
+              className={`rounded-lg border px-3 py-1 text-xs font-semibold transition-colors ${
+                selectedCondition === cond.id
+                  ? 'border-kste-navy bg-white text-kste-navy shadow-sm'
+                  : 'border-transparent bg-transparent text-kste-secondary hover:bg-white/60 hover:text-kste-text'
+              }`}>
+              {cond.label}
+            </button>
+          ))}
+        </div>
       </div>
 
       {/* Grid */}
       {isLoading ? (
-        <div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
-          {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
-            <div key={n} className="h-80 animate-pulse rounded-2xl bg-white/70" />
-          ))}
+        <div className="mt-8 space-y-6">
+          <KsteInlineLoader
+            label="Loading Designer Catalog..."
+            sublabel="Fetching prices, sizes & availability"
+          />
+          <ProductCardSkeletonGrid count={8} />
         </div>
       ) : products.length === 0 ? (
         <div className="mt-16 flex flex-col items-center gap-3 rounded-3xl bg-white px-6 py-16 text-center shadow-sm">
           <p className="text-lg font-bold text-kste-text">No matching pieces</p>
           <p className="text-sm text-kste-secondary">
-            Try clearing your search or selecting another department, category, or price tier.
+            Try clearing your search or selecting another designer, category, or price tier.
           </p>
           <button
             type="button"
             onClick={() => {
               setSearchQuery('');
               setPriceTier('all');
+              setSelectedBrand('all');
+              setSelectedCondition('all');
               updateFilter({ category: 'all', gender: 'all', filter: '' });
             }}
             className="mt-2 rounded-full bg-kste-navy px-5 py-2.5 text-sm font-semibold text-white">

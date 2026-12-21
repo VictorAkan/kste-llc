@@ -27,6 +27,8 @@ export function useCategoriesQuery() {
 export interface ProductFilterOptions {
   categorySlug?: string | null;
   gender?: 'all' | 'women' | 'men';
+  brand?: string | null;
+  condition?: 'all' | 'sale' | 'pre-owned' | 'new-season';
   search?: string;
   onlyPopular?: boolean;
   onlyNewArrivals?: boolean;
@@ -34,7 +36,8 @@ export interface ProductFilterOptions {
 }
 
 export function useProductsQuery(filters?: ProductFilterOptions) {
-  const { categorySlug, gender, search, onlyPopular, onlyNewArrivals, sortBy } = filters ?? {};
+  const { categorySlug, gender, brand, condition, search, onlyPopular, onlyNewArrivals, sortBy } =
+    filters ?? {};
   const query = useQuery({
     queryKey: catalogKeys.products(),
     queryFn: fetchProducts,
@@ -49,6 +52,16 @@ export function useProductsQuery(filters?: ProductFilterOptions) {
       if (gender && gender !== 'all') {
         const pGender = product.gender ?? 'unisex';
         if (pGender !== gender && pGender !== 'unisex') return false;
+      }
+
+      if (brand && brand !== 'all') {
+        if ((product.brand ?? '') !== brand) return false;
+      }
+
+      if (condition && condition !== 'all') {
+        if (condition === 'sale' && !product.isOnSale) return false;
+        if (condition === 'pre-owned' && product.badgeLabel !== 'Pre-Owned') return false;
+        if (condition === 'new-season' && product.badgeLabel !== 'New Season') return false;
       }
 
       if (categorySlug && categorySlug !== 'all') {
@@ -84,7 +97,17 @@ export function useProductsQuery(filters?: ProductFilterOptions) {
     }
 
     return next;
-  }, [query.data, categorySlug, gender, search, onlyPopular, onlyNewArrivals, sortBy]);
+  }, [
+    query.data,
+    categorySlug,
+    gender,
+    brand,
+    condition,
+    search,
+    onlyPopular,
+    onlyNewArrivals,
+    sortBy,
+  ]);
 
   return {
     ...query,

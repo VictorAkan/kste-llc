@@ -12,18 +12,27 @@ import {
 import { CategoryIcon } from '@/shared/components/CategoryIcon';
 import { AntomPaymentLogos } from '@/shared/components/PaymentMarks';
 import { ProductCard } from '@/shared/components/ProductCard';
+import { ProductCardSkeletonGrid } from '@/shared/components/StoreLoaders';
 import { HERO_BANNER_IMAGE } from '@/shared/data/mock-catalog';
 
 export function HomeView() {
   const [activeCategorySlug, setActiveCategorySlug] = useState('bags');
   const { data: categories = [] } = useCategoriesQuery();
-  const { allProducts, data: popularProducts } = useProductsQuery({ onlyPopular: true });
-  const { data: saleProducts } = useProductsQuery({
+  const {
+    allProducts,
+    data: popularProducts,
+    isLoading: isPopularLoading,
+  } = useProductsQuery({ onlyPopular: true });
+  const { data: saleProducts, isLoading: isSaleLoading } = useProductsQuery({
     categorySlug: 'sale',
     sortBy: 'discount-desc',
   });
-  const { data: watchProducts } = useProductsQuery({ categorySlug: 'watches' });
-  const { data: homeProducts } = useProductsQuery({ categorySlug: 'home' });
+  const { data: watchProducts, isLoading: isWatchLoading } = useProductsQuery({
+    categorySlug: 'watches',
+  });
+  const { data: homeProducts, isLoading: isHomeLoading } = useProductsQuery({
+    categorySlug: 'home',
+  });
 
   return (
     <div className="mx-auto max-w-7xl px-4 pb-12 pt-6 sm:px-6 lg:px-8">
@@ -141,11 +150,15 @@ export function HomeView() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
-          {popularProducts.slice(0, 8).map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
+        {isPopularLoading ? (
+          <ProductCardSkeletonGrid count={8} />
+        ) : (
+          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
+            {popularProducts.slice(0, 8).map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        )}
       </section>
 
       {/* Value Pillars & Antom Verification Strip */}
@@ -213,11 +226,27 @@ export function HomeView() {
               <ChevronRight size={16} />
             </Link>
           </div>
-          <div className="grid grid-cols-2 gap-4">
-            {watchProducts.slice(0, 4).map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
-          </div>
+          {isWatchLoading ? (
+            <div className="grid grid-cols-2 gap-4">
+              {[0, 1, 2, 3].map((i) => (
+                <div
+                  key={i}
+                  className="flex flex-col rounded-2xl bg-white p-3 shadow-sm ring-1 ring-black/[0.04]">
+                  <div className="kste-shimmer-bar aspect-[0.86] w-full rounded-[12px]" />
+                  <div className="space-y-2 px-1 pb-1 pt-3">
+                    <div className="kste-shimmer-bar h-3.5 w-2/3 rounded-full" />
+                    <div className="kste-shimmer-bar h-3 w-1/2 rounded-full" />
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="grid grid-cols-2 gap-4">
+              {watchProducts.slice(0, 4).map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </div>
+          )}
         </div>
 
         <div>
@@ -232,16 +261,41 @@ export function HomeView() {
               <ChevronRight size={16} />
             </Link>
           </div>
-          <div className="grid grid-cols-2 gap-4">
-            {homeProducts.slice(0, 4).map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
-          </div>
+          {isHomeLoading ? (
+            <div className="grid grid-cols-2 gap-4">
+              {[0, 1, 2, 3].map((i) => (
+                <div
+                  key={i}
+                  className="flex flex-col rounded-2xl bg-white p-3 shadow-sm ring-1 ring-black/[0.04]">
+                  <div className="kste-shimmer-bar aspect-[0.86] w-full rounded-[12px]" />
+                  <div className="space-y-2 px-1 pb-1 pt-3">
+                    <div className="kste-shimmer-bar h-3.5 w-2/3 rounded-full" />
+                    <div className="kste-shimmer-bar h-3 w-1/2 rounded-full" />
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="grid grid-cols-2 gap-4">
+              {homeProducts.slice(0, 4).map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
       {/* Curated Sale Edit */}
-      {saleProducts.length > 0 ? (
+      {isSaleLoading ? (
+        <section className="mt-12">
+          <div className="mb-4">
+            <h2 className="text-xl font-bold tracking-tight text-kste-text sm:text-2xl">
+              The Designer Sale Edit
+            </h2>
+          </div>
+          <ProductCardSkeletonGrid count={8} />
+        </section>
+      ) : saleProducts.length > 0 ? (
         <section className="mt-12">
           <div className="mb-4 flex items-center justify-between">
             <div>

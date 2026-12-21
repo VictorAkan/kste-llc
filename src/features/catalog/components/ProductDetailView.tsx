@@ -20,6 +20,7 @@ import { useCartStore } from '@/features/cart/store/use-cart-store';
 import { useProductQuery } from '@/features/catalog/hooks/use-catalog-queries';
 import { useWishlistStore } from '@/features/wishlist/store/use-wishlist-store';
 import { AntomPaymentLogos } from '@/shared/components/PaymentMarks';
+import { ProductDetailSkeleton } from '@/shared/components/StoreLoaders';
 import { formatMoney, getDiscountPercent } from '@/shared/lib/formatters';
 
 export function ProductDetailView({ id }: { id: string }) {
@@ -36,11 +37,7 @@ export function ProductDetailView({ id }: { id: string }) {
   const [addedFeedback, setAddedFeedback] = useState(false);
 
   if (isLoading) {
-    return (
-      <div className="mx-auto max-w-6xl px-4 py-12">
-        <div className="h-[520px] animate-pulse rounded-3xl bg-white/70" />
-      </div>
-    );
+    return <ProductDetailSkeleton />;
   }
 
   if (!product) {

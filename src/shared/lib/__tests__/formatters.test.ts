@@ -56,13 +56,18 @@ test('web card helpers format and detect Global & China card brands', () => {
   assert.equal(detectCardBrand('378282246310005'), 'Amex');
 });
 
-test('catalog contains >= 45 products spanning all non-sale categories and Farfetch screenshot items', () => {
-  assert.ok(SEED_PRODUCTS.length >= 45, `Expected >= 45 products, got ${SEED_PRODUCTS.length}`);
+test('catalog contains >= 75 unique products spanning all non-sale categories and Farfetch items', () => {
+  assert.ok(SEED_PRODUCTS.length >= 75, `Expected >= 75 products, got ${SEED_PRODUCTS.length}`);
+
+  const ids = new Set(SEED_PRODUCTS.map((p) => p.id));
+  const slugs = new Set(SEED_PRODUCTS.map((p) => p.slug));
+  assert.equal(ids.size, SEED_PRODUCTS.length, 'Duplicate product IDs detected');
+  assert.equal(slugs.size, SEED_PRODUCTS.length, 'Duplicate product slugs detected');
 
   const nonSaleCategories = SEED_CATEGORIES.filter((c) => c.slug !== 'sale');
   for (const cat of nonSaleCategories) {
     const count = SEED_PRODUCTS.filter((p) => p.categorySlug === cat.slug).length;
-    assert.ok(count >= 4, `Category ${cat.slug} only has ${count} products`);
+    assert.ok(count >= 8, `Category ${cat.slug} only has ${count} products`);
   }
 
   const requiredSlugs = [
